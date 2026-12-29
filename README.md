@@ -2,13 +2,13 @@
 
 **Frost chamber** · Feed pitch-shifted grains into a diffuse room.
 
-![Atlas 036 Frost chamber CLAP editor with Hold, Pitch, Erode and Blend controls](docs/screenshot.png)
+![Atlas 036 Frost chamber Kiln Ceramic CLAP editor with Hold, Pitch, Erode and Blend controls](docs/screenshot.png)
 
 [More in Reverb and space](https://github.com/offlineartisan/gedk-atlas#reverb-and-space) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
-Built from [igorski/fogpad](https://github.com/igorski/fogpad) (MIT) as a real-time stereo CLAP plugin (Audio Effect) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+Built from [igorski/fogpad](https://github.com/igorski/fogpad) (MIT) as a real-time stereo CLAP plugin (Audio Effect) with an embedded software-rendered Kiln Ceramic UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
 
 Upstream project description — Freezing, filtering, pitch-shifting disintegrating reverb
 
@@ -19,16 +19,20 @@ Prebuilt CLAP binaries are published on the [Releases](https://github.com/offlin
 - **Linux (`x86_64`)**: `atlas-036-fogpad-linux-x86_64.clap.tar.gz` — extract `atlas-036-fogpad.clap` to `~/.clap/`
 - **macOS (`arm64`)**: `atlas-036-fogpad-macos-arm64.clap.tar.gz` — extract `atlas-036-fogpad.clap` bundle to `~/Library/Audio/Plug-Ins/CLAP/`
 
+## Editor
+
+The **Kiln Ceramic** panel uses GEDK’s native controls. Drag vertically to adjust a macro, hold Shift for finer changes, scroll to step, or right-click to restore its default.
+
 ## Build from Source
 
-Requires Rust (edition 2024) and [GEDK](https://github.com/offlineartisan/gedk):
+Use Rust 1.95+ and the [Atlas build kit](https://github.com/offlineartisan/gedk-atlas/tree/6544bfecb5038a3be0ee7e4e5ea670ba800785c5/build-kit) for the matching GEDK controls, DSP and fonts. From this checkout, run
 
 ```bash
-ATLAS_DEVICE_ID=36 cargo build --release --no-default-features --features clap
+git clone --depth 1 https://github.com/offlineartisan/gedk-atlas.git ../gedk-atlas
+bash ../gedk-atlas/build-kit/build.sh .
 ```
 
-On Linux, copy `target/release/libatlas_036_fogpad.so` to `atlas-036-fogpad.clap`.
-On macOS, package `target/release/libatlas_036_fogpad.dylib` into `atlas-036-fogpad.clap/Contents/MacOS/atlas-036-fogpad`.
+The native CLAP file or Apple Silicon bundle is written to `dist/`. Mac builds are ad hoc signed.
 
 ## Built With
 
