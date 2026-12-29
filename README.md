@@ -1,10 +1,16 @@
 # atlas-036-fogpad
 
-Freezing, filtering, pitch-shifting disintegrating reverb
+**Frost chamber** · Feed pitch-shifted grains into a diffuse room.
+
+![Atlas 036 Frost chamber CLAP editor with Hold, Pitch, Erode and Blend controls](docs/screenshot.png)
+
+[More in Reverb and space](https://github.com/offlineartisan/gedk-atlas#reverb-and-space) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
 Built from [igorski/fogpad](https://github.com/igorski/fogpad) (MIT) as a real-time stereo CLAP plugin (Audio Effect) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+
+Upstream project description — Freezing, filtering, pitch-shifting disintegrating reverb
 
 ## Download (Linux & macOS CLAP)
 
